@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.update-card{
+    background:#FFFDFB;
+    border:none;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.update-header{
+    background:#4E342E;
+    color:white;
+    padding:20px;
+    border-radius:20px 20px 0 0;
+}
+
+.update-body{
+    padding:35px;
+}
+
+.update-body label{
+    font-weight:600;
+    color:#4E342E;
+}
+
+.update-body input,
+.update-body textarea,
+.update-body select{
+    border-radius:12px;
+    border:1px solid #D9CFC7;
+    padding:12px;
+}
+
+.update-body input:focus,
+.update-body textarea:focus,
+.update-body select:focus{
+    border-color:#6D4C41;
+    box-shadow:0 0 0 .2rem rgba(109,76,65,.15);
+}
+
+.btn-update{
+    background:#4E342E;
+    color:white;
+    border:none;
+    padding:10px 28px;
+    border-radius:10px;
+}
+
+.btn-update:hover{
+    background:#6D4C41;
+    color:white;
+}
+
+.btn-cancel{
+    background:#D8CCC3;
+    color:#4E342E;
+    border:none;
+    padding:10px 28px;
+    border-radius:10px;
+}
+
+.btn-cancel:hover{
+    background:#C8BAB0;
+}
+
+</style>
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="update-card">
+
+<div class="update-header">
+
+<h2 class="text-center mb-0">
+
+Update Book
+
+</h2>
+
+</div>
+
+<div class="update-body">
+
+<form method="POST" enctype="multipart/form-data">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<div class="mt-4">
+
+<button class="btn btn-update">
+
+Update
+
+</button>
+
+<a href="{% url 'book-detail' book.id %}" class="btn btn-cancel">
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row align-items-center">
+
+    <div class="col-lg-5">
+
+        <img src="{{ book.image.url }}"
+             class="img-fluid rounded shadow"
+             alt="{{ book.title }}">
+
+    </div>
+
+    <div class="col-lg-7">
+
+        <h1 class="mb-4">{{ book.title }}</h1>
+
+        <table class="table">
+
+            <tr>
+                <th>Author</th>
+                <td>{{ book.author }}</td>
+            </tr>
+
+            <tr>
+                <th>Category</th>
+                <td>{{ book.category }}</td>
+            </tr>
+
+            <tr>
+                <th>Price</th>
+                <td>{{ book.price }} uzs</td>
+            </tr>
+
+            <tr>
+                <th>Availability</th>
+
+                <td>
+
+                    {% if book.is_available %}
+
+                        Available
+
+                    {% else %}
+
+                        Not Available
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>Description</th>
+
+                <td>{{ book.description }}</td>
+
+            </tr>
+
+        </table>
+
+        <div class="mt-4">
+
+            <a href="{% url 'book-update' book.id %}"
+               class="btn btn-primary">
+
+                Update
+
+            </a>
+
+            <a href="{% url 'book-delete' book.id %}"
+               class="btn btn-danger">
+
+                Delete
+
+            </a>
+
+            <a href="{% url 'book-list' %}"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

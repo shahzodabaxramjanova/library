@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.author-card{
+    background:#FFFDFB;
+    border:none;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.author-header{
+    background:#4E342E;
+    color:white;
+    padding:22px;
+    border-radius:20px 20px 0 0;
+}
+
+.author-body{
+    padding:35px;
+}
+
+.author-body label{
+    display:block;
+    color:#4E342E;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.author-body input{
+    width:100%;
+    border:1px solid #D9CFC7;
+    border-radius:12px;
+    padding:12px 15px;
+    margin-bottom:22px;
+    transition:.3s;
+}
+
+.author-body input:focus{
+    border-color:#6D4C41;
+    box-shadow:0 0 0 .2rem rgba(109,76,65,.15);
+    outline:none;
+}
+
+.btn-save{
+    background:#4E342E;
+    color:white;
+    border:none;
+    padding:10px 30px;
+    border-radius:10px;
+}
+
+.btn-save:hover{
+    background:#6D4C41;
+    color:white;
+}
+
+.btn-cancel{
+    background:#D8CCC3;
+    color:#4E342E;
+    border:none;
+    padding:10px 30px;
+    border-radius:10px;
+}
+
+.btn-cancel:hover{
+    background:#C8BAB0;
+    color:#4E342E;
+}
+
+</style>
+
+<div class="row justify-content-center">
+
+<div class="col-lg-7">
+
+<div class="author-card">
+
+<div class="author-header">
+
+<h2 class="text-center mb-0">
+
+Add New Author
+
+</h2>
+
+</div>
+
+<div class="author-body">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>
+
+First Name
+
+</label>
+
+{{ form.first_name }}
+
+<label>
+
+Last Name
+
+</label>
+
+{{ form.last_name }}
+
+<label>
+
+Birth Year
+
+</label>
+
+{{ form.birth_year }}
+
+<label>
+
+Death Year
+
+</label>
+
+{{ form.death_year }}
+
+<small class="text-secondary d-block mb-4">
+
+Leave this field empty if the author is still alive.
+
+</small>
+
+<div class="mt-4">
+
+<button type="submit" class="btn btn-save">
+
+Save
+
+</button>
+
+<a href="{% url 'author-list' %}" class="btn btn-cancel">
+
+Cancel
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.page-title{
+    color:#4E342E;
+    font-weight:700;
+}
+
+.form-card{
+    background:#FFFDFB;
+    border:none;
+    border-radius:20px;
+    padding:40px;
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+}
+
+.form-card label{
+    color:#4E342E;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.form-card input,
+.form-card textarea,
+.form-card select{
+    border-radius:12px;
+    border:1px solid #D8CFC8;
+    padding:12px;
+}
+
+.form-card input:focus,
+.form-card textarea:focus,
+.form-card select:focus{
+    border-color:#6D4C41;
+    box-shadow:0 0 0 .2rem rgba(109,76,65,.15);
+}
+
+.btn-save{
+    background:#4E342E;
+    color:white;
+    border:none;
+    padding:10px 30px;
+    border-radius:10px;
+}
+
+.btn-save:hover{
+    background:#6D4C41;
+    color:white;
+}
+
+.btn-cancel{
+    background:#D7CCC8;
+    color:#4E342E;
+    border:none;
+    padding:10px 30px;
+    border-radius:10px;
+}
+
+.btn-cancel:hover{
+    background:#C7B8B0;
+}
+
+</style>
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <h2 class="page-title mb-4">
+            Add New Book
+        </h2>
+
+        <div class="form-card">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="mt-4">
+
+                    <button class="btn btn-save">
+                        Save
+                    </button>
+
+                    <a href="{% url 'book-list' %}" class="btn btn-cancel">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

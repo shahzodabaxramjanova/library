@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+
+.delete-card{
+    background:#FFFDFB;
+    border:none;
+    border-radius:20px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.delete-header{
+    background:#8B3A3A;
+    color:white;
+    padding:20px;
+    border-radius:20px 20px 0 0;
+}
+
+.delete-body{
+    padding:35px;
+    text-align:center;
+}
+
+.delete-body img{
+    max-height:320px;
+    border-radius:15px;
+    margin:20px 0;
+}
+
+.btn-delete{
+    background:#8B3A3A;
+    color:white;
+    border:none;
+    padding:10px 28px;
+    border-radius:10px;
+}
+
+.btn-delete:hover{
+    background:#6E2F2F;
+    color:white;
+}
+
+.btn-back{
+    background:#D8CCC3;
+    color:#4E342E;
+    border:none;
+    padding:10px 28px;
+    border-radius:10px;
+}
+
+.btn-back:hover{
+    background:#C8BAB0;
+}
+
+</style>
+
+
+<div class="row justify-content-center">
+
+<div class="col-lg-6">
+
+<div class="delete-card">
+
+<div class="delete-header">
+
+<h2 class="text-center mb-0">
+
+Delete Book
+
+</h2>
+
+</div>
+
+<div class="delete-body">
+
+<h4>
+
+{{ book.title }}
+
+</h4>
+
+<p class="text-secondary">
+
+Are you sure you want to delete this book?
+
+</p>
+
+<img src="{{ book.image.url }}" class="img-fluid">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button class="btn btn-delete">
+
+Delete
+
+</button>
+
+<a href="{% url 'book-detail' book.id %}" class="btn btn-back">
+
+Cancel
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}
